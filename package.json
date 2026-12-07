@@ -2,9 +2,10 @@
   "name": "edubooking",
   "version": "1.0.0",
   "description": "College room and lab booking system",
-  "main": "index.js",
+  "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node app.js",
+    "dev": "nodemon app.js"
   },
   "repository": {
     "type": "git",
@@ -17,10 +18,14 @@
   },
   "homepage": "https://github.com/dev-walaa/edubooking#readme",
   "dependencies": {
+    "cookie-parser": "^1.4.7",
     "ejs": "^7.0.2",
     "express": "^5.3.0",
-    "mongoose": "^9.13.2",
+    "express-session": "^1.19.0",
     "sequelize": "^6.37.8",
     "sqlite3": "^6.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
   }
 }
