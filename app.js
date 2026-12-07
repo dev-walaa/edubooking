@@ -8,6 +8,7 @@ app.use(express.json());
 app.use(logger);
 
 
+// Routes
 
 
 
@@ -16,6 +17,13 @@ app.use(logger);
 
 
 
+
+
+
+
+
+
+// Error handling middleware
 app.use(notFound);
 app.use(errorHandler);
 app.listen(3000, () => {
