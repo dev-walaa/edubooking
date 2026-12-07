@@ -1,5 +1,6 @@
 import express from 'express';
 import logger from './middleware/logger.js';
+import { notFound, errorHandler } from './middleware/errorHandler.js';
 const app = express();
 app.set('view engine', 'ejs');
 app.use(express.urlencoded());
@@ -13,6 +14,10 @@ app.use(logger);
 
 
 
+
+
+app.use(notFound);
+app.use(errorHandler);
 app.listen(3000, () => {
   console.log('Server listening on port 3000');
 });
