@@ -8,6 +8,7 @@ const User= connection.define("User",{
     },
     name:{
         type: DataTypes.STRING,
+        unique: true,
         allowNull: {args: false, msg: "name is required"}
     },
     password:{
