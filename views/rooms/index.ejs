@@ -1,0 +1,32 @@
+<%- include('../partials/header') %>
+
+<h1>Rooms & Labs</h1>
+
+<form method="GET" action="/rooms">
+  <input name="search" placeholder="Search by name" value="<%= search || '' %>">
+  <select name="type">
+    <option value="">All types</option>
+    <option value="Room" <%= type === 'Room' ? 'selected' : '' %>>Room</option>
+    <option value="Lab" <%= type === 'Lab' ? 'selected' : '' %>>Lab</option>
+  </select>
+  <button>Search</button>
+</form>
+
+<% if (rooms.length === 0) { %>
+  <p>No rooms found.</p>
+<% } else { %>
+  <ul>
+    <% rooms.forEach(room => { %>
+      <li>
+        <a href="/rooms/<%= room.id %>"><%= room.Roomname %></a>
+        (<%= room.Roomtype %>) - <%= room.status %>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<% if (locals.role === 'admin') { %>
+  <a href="/rooms/new">+ Add Room</a>
+<% } %>
+
+<%- include('../partials/footer') %>
