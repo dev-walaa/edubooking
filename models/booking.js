@@ -8,15 +8,15 @@ const Booking= connection.define("Booking",{
     },
     bookingdate:{
         type: DataTypes.DATEONLY,
-        allowNull: {args: false, msg: "bookingdate is required"}
+        allowNull: false 
     },
     starttime:{
-        type: DataTypes.DATEONLY,
-        allowNull: {args: false, msg: "starttime is required"}
+        type: DataTypes.STRING,
+        allowNull: false
     },
     endtime:{   
-        type: DataTypes.DATEONLY,
-        allowNull: {args: false, msg: "endtime is required"}
+        type: DataTypes.STRING,
+        allowNull: false
     }
 })
     export default Booking; 
