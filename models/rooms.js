@@ -1,4 +1,4 @@
-import connection from "../config/database";
+import connection from "../config/database.js";
 import { DataTypes } from "sequelize";
 const Room= connection.define("Room",{
     id:{

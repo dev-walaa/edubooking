@@ -1,7 +1,8 @@
-import { user,Room,Booking,connection }  from "./models";
+import { user,Room,Booking,connection }  from "./models.js";
 const usersData = [
     { name: 'Sara Ahmed', password: '123', role: 'student' },
-    { name: 'Nour omar', password: '456', role: 'admin' }
+    { name: 'Nour omar', password: '456', role: 'admin' },
+    { name: 'Rama muhmmad', password: '789', role: 'student' }
 ];
 
 const roomsData = [
@@ -25,7 +26,7 @@ connection.authenticate()
     return connection.sync({ force: true });
 })
 .then(()=> {
-    return promiseImpl.all(usersData.map(userData => user.create(userData)));   
+    return Promise.all(usersData.map(userData => user.create(userData)));   
      //promise.all to handle multiple operations together + map to go through each element in the array + creat insert a record into the DB +current user + insert into DB
 })
   .then((result) => {
