@@ -1,0 +1,32 @@
+<%- include('../partials/header') %>
+
+<h1><%= room ? 'Edit Room' : 'Add Room' %></h1>
+
+<form method="POST" action="<%= room ? '/rooms/' + room.id + '/update' : '/rooms' %>">
+  <label>Room name</label>
+  <input name="Roomname" required value="<%= room ? room.Roomname : '' %>">
+
+  <label>Type</label>
+  <select name="Roomtype">
+    <option value="Room" <%= room && room.Roomtype === 'Room' ? 'selected' : '' %>>Room</option>
+    <option value="Lab" <%= room && room.Roomtype === 'Lab' ? 'selected' : '' %>>Lab</option>
+  </select>
+
+  <label>Capacity</label>
+  <input name="capacity" type="number" min="1" required value="<%= room ? room.capacity : '' %>">
+
+  <label>Location</label>
+  <input name="location" required value="<%= room ? room.location : '' %>">
+
+  <label>Status</label>
+  <select name="status">
+    <option value="available" <%= !room || room.status === 'available' ? 'selected' : '' %>>Available</option>
+    <option value="unavailable" <%= room && room.status === 'unavailable' ? 'selected' : '' %>>Unavailable</option>
+  </select>
+
+  <button>Save</button>
+</form>
+
+<a href="/rooms">Cancel</a>
+
+<%- include('../partials/footer') %>
