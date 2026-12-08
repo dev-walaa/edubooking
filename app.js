@@ -18,8 +18,7 @@ app.use("/rooms", roomRoutes);
 app.use("/api", apiRoutes);
 app.use("/bookings", bookingRoutes); 
 
-app.use(notFound);
-app.use(errorHandler);
+
 
               
 
