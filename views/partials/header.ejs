@@ -1,22 +1,15 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Room & Lab Booking</title>
-</head>
-<body>
-<nav>
-  <a href="/rooms">Rooms</a>
-  <a href="/bookings">My Bookings</a>
-  <% if (locals.username) { %>
-    <span>Welcome, <%= username %></span>
-    <form action="/logout" method="POST" style="display:inline">
-      <button>Logout</button>
-    </form>
-  <% } else { %>
-    <a href="/login">Login</a>
-    <a href="/register">Register</a>
-  <% } %>
-</nav>
-<main>
+<header>
+  <div class="logo">
+    <img src="/images/logo.png" alt="EduBooking logo" width="180" height="60">
+  </div>
+
+  <nav>
+    <% if (locals.backHome) { %>
+      <a class="back-link" href="/">Back to Home &rarr;</a>
+    <% } else if (locals.user) { %>
+      <a class="btn" href="/logout">Logout</a>
+    <% } else { %>
+      <a class="btn" href="/loginPage">Login</a>
+    <% } %>
+  </nav>
+</header>

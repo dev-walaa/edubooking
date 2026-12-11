@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>EduBooking - Login</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('partials/header', { backHome: true }) %>
+    
+    <main class="container">
+        <div class="auth-card">
+            <h1>Welcome Back</h1>
+            <p class="subtitle">
+                Don't have an account?
+                <a href="/registerPage">Create Account</a>
+            </p>
+
+            <% if (typeof error !== 'undefined' && error) { %>
+                <div class="error" role="alert"><%= error %></div>
+            <% } %>
+
+            <form action="/loginPage" method="POST">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="name@example.com"
+                           autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password"
+                           autocomplete="current-password" required>
+                </div>
+
+                <button class="btn btn-full" type="submit">Login</button>
+            </form>
+        </div>
+    </main>
+
+    <%- include('partials/footer partial') %>
+</body>
+</html>
