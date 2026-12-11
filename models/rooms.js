@@ -8,18 +8,18 @@ const Room= connection.define("Room",{
     },
     Roomname:{
         type: DataTypes.STRING,
-        allowNull: {args: false, msg: "Roomname is required"}
+        allowNull: false
     },
     Roomtype:{
         type: DataTypes.STRING,
-        allowNull: {args: false, msg: "Roomtype is required"}},
+        allowNull: false},
     capacity:{
         type: DataTypes.INTEGER,
-        allowNull: {args: false, msg: "capacity is required"}   
+        allowNull: false   
     },
     location:{
         type: DataTypes.STRING,
-        allowNull: {args: false, msg: "location is required"}   
+        allowNull:false   
     },
 status:{
         type: DataTypes.STRING,

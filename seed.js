@@ -1,4 +1,4 @@
-import { user,Room,Booking,connection }  from "./models.js";
+import { user,Room,Booking,connection }  from "./models/index.js";
 const usersData = [
     { name: 'Sara Ahmed', password: '123', role: 'student' },
     { name: 'Nour omar', password: '456', role: 'admin' },

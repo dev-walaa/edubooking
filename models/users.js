@@ -9,11 +9,11 @@ const User= connection.define("User",{
     name:{
         type: DataTypes.STRING,
         unique: true,
-        allowNull: {args: false, msg: "name is required"}
+        allowNull: false
     },
     password:{
         type: DataTypes.STRING,
-        allowNull: {args: false, msg: "password is required"}
+        allowNull: false
     },
     role:{
         type: DataTypes.STRING,

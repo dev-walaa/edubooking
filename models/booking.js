@@ -6,15 +6,15 @@ const Booking= connection.define("Booking",{
         autoIncrement: true,
         primaryKey: true
     },
-    bookingdate:{
+    bookingDate:{
         type: DataTypes.DATEONLY,
         allowNull: false 
     },
-    starttime:{
+    startTime:{
         type: DataTypes.STRING,
         allowNull: false
     },
-    endtime:{   
+    endTime:{   
         type: DataTypes.STRING,
         allowNull: false
     }
