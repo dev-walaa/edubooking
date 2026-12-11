@@ -6,6 +6,7 @@ import apiRoutes from "./routes/api.js";
 import bookingRoutes from "./routes/booking.js";
 import cookieParser from 'cookie-parser';
 import session from 'express-session';
+import adminRoutes from "./routes/admin.js";
 
 const app = express();
 app.set('view engine', 'ejs');
@@ -32,7 +33,7 @@ app.use(logger);
 app.use("/rooms", roomRoutes);
 app.use("/api", apiRoutes);
 app.use("/bookings", bookingRoutes); 
-
+app.use("/admin", adminRoutes);
 
 
               
