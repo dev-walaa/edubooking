@@ -14,9 +14,9 @@ export const index = (req, res, next) => {
 
 // POST /bookings: create a booking after checking overlap
 export const create = (req, res, next) => {
-  const { roomId, bookingdate, starttime, endtime } = req.body;
+  const { roomId, bookingDate, startTime, endTime } = req.body;
 
-  if (starttime >= endtime) {
+  if (startTime >= endTime) {
     return res.status(400).render("error", {
       message: "End time must be after start time.",
     });
@@ -33,9 +33,9 @@ export const create = (req, res, next) => {
       return Booking.findOne({
         where: {
           roomId,
-          bookingdate,
-          starttime: { [Op.lt]: endtime },
-          endtime: { [Op.gt]: starttime },
+          bookingDate,
+          startTime: { [Op.lt]: endTime },
+          endTime: { [Op.gt]: startTime },
         },
       }).then((conflict) => {
         if (conflict) {
@@ -46,9 +46,9 @@ export const create = (req, res, next) => {
 
         return Booking.create({
           roomId,
-          bookingdate,
-          starttime,
-          endtime,
+          bookingDate,
+          startTime,
+          endTime,
           userId: req.session.userId,
         }).then(() => {
           res.redirect("/bookings");
