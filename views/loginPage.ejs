@@ -12,14 +12,14 @@
             <h1>Welcome Back</h1>
             <p class="subtitle">
                 Don't have an account?
-                <a href="/registerPage">Create Account</a>
+                <a href="/register">Create Account</a>
             </p>
 
             <% if (typeof error !== 'undefined' && error) { %>
                 <div class="error" role="alert"><%= error %></div>
             <% } %>
 
-            <form action="/loginPage" method="POST">
+            <form action="/login" method="POST">
                 <div class="form-group">
                     <label for="name">Username</label>
                            <input type="text" id="name" name="name" placeholder="Enter your username"
