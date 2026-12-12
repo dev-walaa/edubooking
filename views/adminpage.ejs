@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  
+  <meta charset="UTF-8">
   <title>EduBooking - Admin Page</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
@@ -19,10 +19,9 @@
       </div>
     </div>
 
-    <div class="card stats stats-3">
+    <div class="card stats">
       <div class="stat"><strong><%= rooms.length %></strong><span>Rooms</span></div>
       <div class="stat"><strong><%= activeCount %></strong><span>Active Bookings</span></div>
-      <div class="stat"><strong><%= cancelledCount %></strong><span>Cancelled</span></div>
     </div>
 
     <h2 class="section-title">Rooms</h2>
@@ -39,11 +38,13 @@
               <td><%= r.capacity %></td>
               <td><%= r.location %></td>
               <td><span class="badge <%= r.status === 'available' ? 'badge-ok' : 'badge-off' %>"><%= r.status %></span></td>
-              <td class="row-actions">
-                <a class="btn-edit" href="/rooms/<%= r.id %>/edit">Edit</a>
-                <form action="/rooms/<%= r.id %>/delete" method="POST">
-                  <button class="btn-cancel" type="submit">Delete</button>
-                </form>
+              <td>
+                <div class="row-actions">
+                  <a class="btn-edit" href="/rooms/<%= r.id %>/edit">Edit</a>
+                  <form action="/rooms/<%= r.id %>/delete" method="POST">
+                    <button class="btn-cancel" type="submit">Delete</button>
+                  </form>
+                </div>
               </td>
             </tr>
           <% }) %>
