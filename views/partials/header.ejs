@@ -7,7 +7,9 @@
     <% if (locals.backHome) { %>
       <a class="back-link" href="/">Back to Home &rarr;</a>
     <% } else if (locals.user) { %>
-      <a class="btn" href="/logout">Logout</a>
+    <form action="/logout" method="POST">
+  <button class="btn" type="submit">Logout</button>
+</form>>
     <% } else { %>
       <a class="btn" href="/loginPage">Login</a>
     <% } %>
