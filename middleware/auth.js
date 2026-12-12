@@ -8,6 +8,6 @@ const checkAdmin= (req, res, next) => {
     if(req.session.role ==='admin')
         next();
     else
-        res.status(403).send("Cannot access");}
+        res.status(403).render('error', {message: 'Access Denied'});}
 
 export {checkLogin, checkAdmin};
