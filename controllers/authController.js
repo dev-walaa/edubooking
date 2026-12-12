@@ -15,3 +15,24 @@ export const register = (req, res, next) => {
     .catch(() => res.render('registerPage', {error: 
         'Username already taken'}));
 }
+export const login = (req, res, next) => {
+    const {name, password} = req.body;  
+    user.findOne({where: {name}})
+    .then((foundUser) => {
+        if (!foundUser || foundUser.password !== password) {
+            return res.render('loginPage', {error: 'Invalid username or password'});
+        }
+        else {
+        req.session.loggedin = true;
+        req.session.username = foundUser.name;
+        req.session.role = foundUser.role;
+        req.session.userId = foundUser.id;
+        if (foundUser.role === 'admin') {
+            res.redirect('/admin');
+        } else res.redirect('/rooms');
+       } })
+    .catch((err) => next(err));
+} 
+export const logout = (req, res) => {
+    req.session.destroy();
+    res.redirect('/login');}
