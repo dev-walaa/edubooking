@@ -163,7 +163,10 @@ footer {
   outline: 2px solid #3E8C86;
   border-color: #3E8C86;
 }
-
+.form-group input[type="checkbox"] {
+  width: auto;
+  margin-right: 8px;
+}
 .btn-full {
   width: 100%;
   border: none;
