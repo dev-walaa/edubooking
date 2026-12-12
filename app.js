@@ -9,6 +9,7 @@ import session from 'express-session';
 import adminRoutes from "./routes/admin.js";
 import {connection} from "./models/index.js";
 import { checkLogin, checkAdmin } from './middleware/auth.js';
+import authRoutes from './routes/auth.js';
 const app = express();
 app.set('view engine', 'ejs');
 app.use(express.urlencoded());
@@ -38,12 +39,10 @@ const setLocals = (req, res, next) => {
 
 app.use("/rooms", roomRoutes);
 app.use("/api", apiRoutes);
-app.use("/booking",checkLogin, bookingRoutes); 
+app.use("/bookings",checkLogin, bookingRoutes); 
 app.use('/admin', checkLogin, checkAdmin,adminRoutes);
 
-
-            
-
+app.use('/', authRoutes); 
 
 // Error handling middleware
 app.use(notFound);
