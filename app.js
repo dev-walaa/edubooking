@@ -32,9 +32,7 @@ const setLocals = (req, res, next) => {
   next(); }
   app.use(setLocals);
 
-app.get('/', (req, res) => {
-  res.render('home');
-});
+
 
 // Routes
 
