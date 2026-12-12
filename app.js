@@ -3,10 +3,11 @@ import logger from './middleware/logger.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 import roomRoutes from "./routes/rooms.js";
 import apiRoutes from "./routes/api.js";
-import bookingRoutes from "./routes/booking.js";
+//import bookingRoutes from "./routes/booking.js";
 import cookieParser from 'cookie-parser';
 import session from 'express-session';
 import adminRoutes from "./routes/admin.js";
+import {connection} from "./models/index.js";
 
 const app = express();
 app.set('view engine', 'ejs');
@@ -25,27 +26,33 @@ app.use(session({
 }));
 app.use(logger);
 
+const setLocals = (req, res, next) => {
+   res.locals.username = req.session.username;
+   res.locals.role = req.session.role;
+  next(); }
+  app.use(setLocals);
 
-
-
+app.get('/', (req, res) => {
+  res.render('home');
+});
 // Routes
 
 app.use("/rooms", roomRoutes);
 app.use("/api", apiRoutes);
-app.use("/bookings", bookingRoutes); 
+//app.use("/booking", bookingRoutes); 
 app.use("/admin", adminRoutes);
 
 
-              
-
-
-
-
+            
 
 
 // Error handling middleware
 app.use(notFound);
 app.use(errorHandler);
-app.listen(3000, () => {
-  console.log('Server listening on port 3000');
+connection.sync().then(() => {
+  app.listen(3000, () => {
+    console.log('Server listening on port 3000');
+  });
+}).catch((err) => {
+  console.error('Unable to connect to the database:', err);
 });
