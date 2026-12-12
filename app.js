@@ -8,7 +8,7 @@ import cookieParser from 'cookie-parser';
 import session from 'express-session';
 import adminRoutes from "./routes/admin.js";
 import {connection} from "./models/index.js";
-
+import { checkLogin, checkAdmin } from './middleware/auth.js';
 const app = express();
 app.set('view engine', 'ejs');
 app.use(express.urlencoded());
@@ -35,12 +35,13 @@ const setLocals = (req, res, next) => {
 app.get('/', (req, res) => {
   res.render('home');
 });
+
 // Routes
 
 app.use("/rooms", roomRoutes);
 app.use("/api", apiRoutes);
-//app.use("/booking", bookingRoutes); 
-app.use("/admin", adminRoutes);
+//app.use("/booking",checkLogin, bookingRoutes); 
+app.use('/admin', checkLogin, checkAdmin,adminRoutes);
 
 
             
