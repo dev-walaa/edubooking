@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  <title>EduBooking - Admin Page</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main class="rooms-page">
+    <div class="page-head">
+      <div>
+        <h1>Welcome, <%= user.name %></h1>
+      </div>
+      <div class="head-actions">
+        <a class="back-link" href="/bookings">All Bookings &rarr;</a>
+        <a class="btn" href="/rooms/new">+ Add Room</a>
+      </div>
+    </div>
+
+    <div class="card stats stats-3">
+      <div class="stat"><strong><%= rooms.length %></strong><span>Rooms</span></div>
+      <div class="stat"><strong><%= activeCount %></strong><span>Active Bookings</span></div>
+      <div class="stat"><strong><%= cancelledCount %></strong><span>Cancelled</span></div>
+    </div>
+
+    <h2 class="section-title">Rooms</h2>
+    <div class="card table-card">
+      <table class="bookings-table">
+        <thead>
+          <tr><th>Name</th><th>Type</th><th>Capacity</th><th>Location</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody>
+          <% rooms.forEach(r => { %>
+            <tr>
+              <td><strong><%= r.Roomname %></strong></td>
+              <td><%= r.Roomtype %></td>
+              <td><%= r.capacity %></td>
+              <td><%= r.location %></td>
+              <td><span class="badge <%= r.status === 'available' ? 'badge-ok' : 'badge-off' %>"><%= r.status %></span></td>
+              <td class="row-actions">
+                <a class="btn-edit" href="/rooms/<%= r.id %>/edit">Edit</a>
+                <form action="/rooms/<%= r.id %>/delete" method="POST">
+                  <button class="btn-cancel" type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title">Upcoming Bookings</h2>
+    <% if (upcoming.length === 0) { %>
+      <div class="card empty-card"><p>No upcoming bookings.</p></div>
+    <% } else { %>
+      <div class="card table-card">
+        <table class="bookings-table">
+          <thead><tr><th>Room</th><th>Date</th><th>Time</th><th>Booked by</th></tr></thead>
+          <tbody>
+            <% upcoming.forEach(b => { %>
+              <tr>
+                <td><strong><%= b.Room ? b.Room.Roomname : 'Deleted room' %></strong></td>
+                <td><%= b.bookingDate %></td>
+                <td><%= b.startTime %> - <%= b.endTime %></td>
+                <td><%= b.User ? b.User.name : '-' %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </main>
+
+  <%- include('partials/footer partial') %>
+</body>
+</html>
