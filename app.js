@@ -30,6 +30,11 @@ app.use(logger);
 const setLocals = (req, res, next) => {
    res.locals.username = req.session.username;
    res.locals.role = req.session.role;
+   if (req.session.loggedin) {
+    res.locals.user= { id: req.session.userId,
+     name: req.session.username, role: req.session.role }
+    }
+    else { res.locals.user = null }
   next(); }
   app.use(setLocals);
 
