@@ -631,10 +631,7 @@ footer {
 }
 
 /* ===== Admin  / room form ===== */
-.stats-3 {
-  grid-template-columns: repeat(3, 1fr);
-  margin-bottom: 34px;
-}
+.rooms-page > .stats { margin-bottom: 34px; }
 
 .section-title {
   color: #1F4E79;
