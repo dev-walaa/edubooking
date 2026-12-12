@@ -3,7 +3,7 @@ import logger from './middleware/logger.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 import roomRoutes from "./routes/rooms.js";
 import apiRoutes from "./routes/api.js";
-//import bookingRoutes from "./routes/booking.js";
+import bookingRoutes from "./routes/booking.js";
 import cookieParser from 'cookie-parser';
 import session from 'express-session';
 import adminRoutes from "./routes/admin.js";
@@ -38,7 +38,7 @@ const setLocals = (req, res, next) => {
 
 app.use("/rooms", roomRoutes);
 app.use("/api", apiRoutes);
-//app.use("/booking",checkLogin, bookingRoutes); 
+app.use("/booking",checkLogin, bookingRoutes); 
 app.use('/admin', checkLogin, checkAdmin,adminRoutes);
 
 
