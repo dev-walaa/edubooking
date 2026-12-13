@@ -1,5 +1,5 @@
 import today, { nowTime } from "./today.js";
-import { findSlot } from "./slots.js";
+import { findSlot } from "./slot.js";
 
 class Validator {
     static ROOM_TYPES = ["Classroom", "Computer Lab"];
