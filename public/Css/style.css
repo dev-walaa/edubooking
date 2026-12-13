@@ -41,7 +41,10 @@ header .btn {
   text-decoration: none;
   font-size: 18px;
   font-weight: bold;
+  font-family: inherit;
+  border: none;
   border-radius: 10px;
+  cursor: pointer;
   transition: background 0.2s;
 }
 
@@ -169,8 +172,6 @@ footer {
 }
 .btn-full {
   width: 100%;
-  border: none;
-  cursor: pointer;
 }
 
 .auth-card .btn {
