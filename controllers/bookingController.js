@@ -15,7 +15,7 @@ export const index = (req, res, next) => {
   })
     .then((bookings) => {
       res.render("bookings", { bookings, isAdmin, today: today() });
-    })
+    }) 
     .catch((err) => next(err));
 };
 
