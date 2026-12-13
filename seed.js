@@ -1,6 +1,6 @@
 import { user,Room,Booking,connection }  from "./models/index.js";
 const usersData = [
-    { name: 'Sara Ahmed', password: '123', role: 'student' },
+    { name: 'Mera muhmmaad', password: '123', role: 'student' },
     { name: 'Nour omar', password: '456', role: 'admin' },
     { name: 'Rama muhmmad', password: '789', role: 'student' }
 ];
@@ -39,7 +39,9 @@ connection.authenticate()
         const bookingsData = [
             { bookingDate: '2026-12-10', startTime: '09:00', endTime: '11:00', userId: users[0].id, roomId: rooms[0].id },
             { bookingDate: '2026-12-11', startTime: '12:00', endTime: '14:00', userId: users[1].id, roomId: rooms[1].id },
-            { bookingDate: '2026-12-12', startTime: '10:00', endTime: '12:00', userId: users[2].id, roomId: rooms[2].id }
+            { bookingDate: '2026-12-12', startTime: '10:00', endTime: '12:00', userId: users[2].id, roomId: rooms[2].id },
+            { bookingDate: '2026-12-20', startTime: '09:00', endTime: '10:00', userId: users[0].id, roomId: rooms[3].id },
+            { bookingDate: '2026-12-30', startTime: '11:00', endTime: '12:00', userId: users[1].id, roomId: rooms[4].id }
         ];
          return Promise.all(bookingsData.map((b) => Booking.create(b)));
      })
