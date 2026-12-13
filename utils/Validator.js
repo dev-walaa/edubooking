@@ -4,6 +4,19 @@ import { findSlot } from "./slot.js";
 class Validator {
     static ROOM_TYPES = ["Classroom", "Computer Lab"];
     static ROOM_STATUSES = ["available", "unavailable"];
+    static ROOM_STATUSES = ["available", "unavailable"];
+
+    constructor(data) {
+        this._data = data;
+    }
+
+    get data() {
+        return this._data;
+    }
+
+    set data(value) {
+        this._data = value || {};
+    }
 
     static isEmpty(value) {
         return value === undefined || value === null || String(value).trim() === "";
