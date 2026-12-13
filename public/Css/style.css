@@ -32,6 +32,7 @@ header .btn {
   padding: 12px 32px;
 }
 
+/*  Buttons  */
 .btn {
   display: inline-block;
   padding: 14px 35px;
@@ -53,6 +54,7 @@ header .btn {
   outline-offset: 3px;
 }
 
+/* ===== Home page ===== */
 .hero {
   flex: 1;
   padding: 20px;
@@ -102,7 +104,7 @@ footer {
   border-top: 4px solid #2F756F;
 }
 
-/*  Login / Register  */
+/* ===== Login / Register ===== */
 .container {
   width: 100%;
   max-width: 1000px;
@@ -161,7 +163,10 @@ footer {
   outline: 2px solid #3E8C86;
   border-color: #3E8C86;
 }
-
+.form-group input[type="checkbox"] {
+  width: auto;
+  margin-right: 8px;
+}
 .btn-full {
   width: 100%;
   border: none;
@@ -211,4 +216,466 @@ footer {
   margin-top: 6px;
   font-size: 14px;
   color: #666;
+}
+
+/* ===== Instructor page ===== */
+.instructor-page {
+  flex: 1;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 50px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  border-top: 6px solid #3E8C86;
+}
+
+.instructor-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #3E8C86;
+  color: white;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.instructor-head h2 {
+  color: #1F4E79;
+  margin-bottom: 4px;
+}
+
+.instructor-head p {
+  color: #5B6570;
+  word-break: break-all;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.stat {
+  background: #F4F7F9;
+  border-radius: 16px;
+  padding: 26px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  font-size: 40px;
+  color: #1F4E79;
+  margin-bottom: 6px;
+}
+
+.stat span {
+  color: #666;
+}
+
+.welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.welcome-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.welcome-actions .btn {
+  background: #3E8C86;
+  font-size: 16px;
+  padding: 12px 26px;
+  border: 2px solid #3E8C86;
+}
+
+.welcome-actions .btn:hover {
+  background: #1F4E79;
+  border-color: #1F4E79;
+}
+
+.welcome-actions .btn-outline {
+  background: white;
+  color: #2F756F;
+}
+
+.welcome-actions .btn-outline:hover {
+  background: #F4F7F9;
+  color: #2F756F;
+  border-color: #3E8C86;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.stats-row .stat {
+  background: white;
+}
+
+.stat-upcoming strong { color: #2F756F; }
+.stat-past strong { color: #999; }
+
+/* ===== Rooms / bookings ===== */
+.rooms-page {
+  flex: 1;
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 45px 20px;
+}
+
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.page-head h1 {
+  color: #1F4E79;
+  font-size: 36px;
+  margin-bottom: 6px;
+}
+
+.page-sub {
+  color: #5B6570;
+  font-size: 17px;
+}
+
+.head-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.head-actions .back-link,
+.page-head .back-link {
+  font-size: 18px;
+}
+
+.filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.filter {
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: white;
+  color: #1F4E79;
+  text-decoration: none;
+  font-weight: bold;
+  border: 2px solid #D5E3EC;
+  transition: all 0.2s;
+}
+
+.filter:hover {
+  border-color: #3E8C86;
+}
+
+.filter.active {
+  background: #3E8C86;
+  border-color: #3E8C86;
+  color: white;
+}
+
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 26px;
+}
+
+.room-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.room-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.room-top h2 {
+  color: #1F4E79;
+  font-size: 24px;
+}
+
+.badge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+.badge-ok {
+  background: #E3F4EF;
+  color: #2F756F;
+}
+
+.badge-off {
+  background: #FDECEC;
+  color: #B42318;
+}
+
+.room-info {
+  list-style: none;
+  color: #5B6570;
+  margin-bottom: 20px;
+  line-height: 1.9;
+}
+
+.room-info strong {
+  color: #333;
+}
+
+.book-form {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid #eee;
+}
+
+.book-form .form-group {
+  margin-bottom: 14px;
+}
+
+.book-form .form-group label {
+  font-size: 15px;
+}
+
+.book-form .form-group input {
+  padding: 11px;
+  font-size: 15px;
+}
+
+.time-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.book-form .btn {
+  background: #3E8C86;
+  padding: 12px;
+  font-size: 16px;
+  margin-top: 4px;
+}
+
+.book-form .btn:hover {
+  background: #1F4E79;
+}
+
+.unavailable,
+.empty {
+  color: #5B6570;
+  margin-top: auto;
+}
+
+.empty-card,
+.message-card {
+  text-align: center;
+}
+
+.empty-card p {
+  color: #5B6570;
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.table-card {
+  padding: 10px 10px 4px;
+  overflow-x: auto;
+}
+
+.bookings-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bookings-table th,
+.bookings-table td {
+  padding: 16px 18px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.bookings-table th {
+  color: #1F4E79;
+  font-size: 15px;
+}
+
+.bookings-table td {
+  color: #333;
+}
+
+.bookings-table tr:last-child td {
+  border-bottom: none;
+}
+
+.bookings-table tr.past td {
+  color: #999;
+}
+
+.btn-cancel {
+  background: none;
+  border: 2px solid #F5C2C0;
+  color: #B42318;
+  padding: 7px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-cancel:hover {
+  background: #FDECEC;
+}
+
+
+
+/* ===== Time slots ===== */
+.slots-box {
+  border: none;
+  margin-bottom: 14px;
+}
+
+.slots-box legend {
+  font-size: 15px;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.slots-hint {
+  grid-column: 1 / -1;
+  color: #888;
+  font-size: 14px;
+  padding: 10px 0;
+}
+
+.slot input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slot span {
+  display: block;
+  text-align: center;
+  padding: 10px 6px;
+  border: 2px solid #D5E3EC;
+  border-radius: 10px;
+  color: #1F4E79;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.slot span:hover {
+  border-color: #3E8C86;
+}
+
+.slot input:checked + span {
+  background: #3E8C86;
+  border-color: #3E8C86;
+  color: white;
+}
+
+.slot input:focus-visible + span {
+  outline: 3px solid #1F4E79;
+  outline-offset: 2px;
+}
+
+.slot-off span {
+  background: #F4F4F4;
+  border-color: #EEE;
+  color: #BBB;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.book-form .btn:disabled {
+  background: #B8CFCD;
+  cursor: not-allowed;
+}
+
+/* ===== Admin  / room form ===== */
+.rooms-page > .stats { margin-bottom: 34px; }
+
+.section-title {
+  color: #1F4E79;
+  font-size: 22px;
+  margin: 0 0 14px;
+}
+
+.table-card + .section-title,
+.empty-card + .section-title {
+  margin-top: 34px;
+}
+
+.row-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.btn-edit {
+  border: 2px solid #D5E3EC;
+  color: #1F4E79;
+  padding: 6px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.btn-edit:hover {
+  background: #F4F7F9;
+}
+
+.form-group select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 16px;
+  background: white;
 }

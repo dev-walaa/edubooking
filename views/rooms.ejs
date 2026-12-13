@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduBooking - Book a Room</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main class="rooms-page">
+    <div class="page-head">
+      <div>
+        <h1>Book a Room</h1>
+        <p class="page-sub">Choose a classroom or lab, pick a date and time, then book it.</p>
+      </div>
+<a class="back-link" href="<%= isAdmin ? '/admin' : '/instructor' %>">&larr; <%= isAdmin ? 'Home' : 'My Page' %></a> 
+   </div>
+
+    <% if (locals.error) { %>
+      <div class="error" role="alert"><%= error %></div>
+    <% } %>
+
+    <nav class="filters" aria-label="Filter rooms by type">
+      <a class="filter <%= !type ? 'active' : '' %>" href="/rooms">All</a>
+      <a class="filter <%= type === 'Classroom' ? 'active' : '' %>" href="/rooms?type=Classroom">Classrooms</a>
+      <a class="filter <%= type === 'Computer Lab' ? 'active' : '' %>" href="/rooms?type=Computer%20Lab">Computer Labs</a>
+    </nav>
+
+    <% if (rooms.length === 0) { %>
+      <p class="empty">No rooms found.</p>
+    <% } %>
+
+    <div class="rooms-grid">
+      <% rooms.forEach(room => { %>
+        <article class="card room-card">
+          <div class="room-top">
+            <h2><%= room.Roomname %></h2>
+            <span class="badge <%= room.status === 'available' ? 'badge-ok' : 'badge-off' %>"><%= room.status %></span>
+          </div>
+
+          <ul class="room-info">
+            <li><strong>Type:</strong> <%= room.Roomtype %></li>
+            <li><strong>Capacity:</strong> <%= room.capacity %> seats</li>
+            <li><strong>Location:</strong> <%= room.location %></li>
+          </ul>
+
+          <% if (room.status === 'available') { %>
+            <form class="book-form" action="/bookings" method="POST">
+              <input type="hidden" name="roomId" value="<%= room.id %>">
+
+              <div class="form-group">
+                <label for="date-<%= room.id %>">Date</label>
+                <input type="date" id="date-<%= room.id %>" name="bookingDate" min="<%= today %>"
+                       class="date-input" data-room="<%= room.id %>" required>
+              </div>
+
+              <fieldset class="slots-box">
+                <legend>Available times</legend>
+                <div class="slots" aria-live="polite">
+                  <p class="slots-hint">Pick a date to see the free times.</p>
+                </div>
+              </fieldset>
+
+              <button class="btn btn-full" type="submit" disabled>Book this room</button>
+            </form>
+          <% } else { %>
+            <p class="unavailable">This room can't be booked right now.</p>
+          <% } %>
+        </article>
+      <% }) %>
+    </div>
+  </main>
+
+  <%- include('partials/footer') %>
+
+  <script>
+    document.querySelectorAll(".date-input").forEach((dateInput) => {
+      const form = dateInput.closest("form");
+      const box = form.querySelector(".slots");
+      const submit = form.querySelector("button[type=submit]");
+
+      dateInput.addEventListener("change", () => {
+        submit.disabled = true;
+        if (!dateInput.value) {
+          box.innerHTML = '<p class="slots-hint">Pick a date to see the free times.</p>';
+          return;
+        }
+        box.innerHTML = '<p class="slots-hint">Loading...</p>';
+
+        fetch(`/api/rooms/${dateInput.dataset.room}/slots?date=${dateInput.value}`)
+          .then((res) => res.json())
+          .then((data) => {
+            if (!data.slots) {
+              box.innerHTML = `<p class="slots-hint">${data.error || "Could not load times."}</p>`;
+              return;
+            }
+            if (!data.slots.some((s) => s.available)) {
+              box.innerHTML = '<p class="slots-hint">No free times on this day. Try another date.</p>';
+              return;
+            }
+            box.innerHTML = data.slots.map((s) => `
+              <label class="slot ${s.available ? "" : "slot-off"}">
+                <input type="radio" name="slot" value="${s.start}-${s.end}" ${s.available ? "" : "disabled"} required>
+                <span>${s.start} - ${s.end}</span>
+              </label>`).join("");
+          })
+          .catch(() => {
+            box.innerHTML = '<p class="slots-hint">Could not load times. Please try again.</p>';
+          });
+      });
+
+      box.addEventListener("change", () => { submit.disabled = false; });
+    });
+  </script>
+</body>
+</html>
