@@ -1,4 +1,5 @@
 import { Room, Booking } from "../models/index.js";
+import Validator from "../utils/Validator.js";
 
 const notFound = (res) =>
   res.status(404).render("error", { message: "Room not found" });
@@ -11,22 +12,14 @@ export const index = (req, res, next) => {
 
   Room.findAll({ where })
     .then((rooms) => {
-      res.render("rooms/index", { rooms, search, type });
+      res.render("rooms", { rooms, search, type });
     })
     .catch((err) => next(err));
 };
 
-export const show = (req, res, next) => {
-  Room.findOne({ where: { id: req.params.id } })
-    .then((room) => {
-      if (!room) return notFound(res);
-      res.render("rooms/show", { room });
-    })
-    .catch((err) => next(err));
-};
 
 export const newForm = (req, res) => {
-  res.render("rooms/form", { room: null });
+  res.render("form", { room: null, types: Validator.ROOM_TYPES, statuses: Validator.ROOM_STATUSES });
 };
 
 export const create = (req, res, next) => {
@@ -41,7 +34,7 @@ export const editForm = (req, res, next) => {
   Room.findOne({ where: { id: req.params.id } })
     .then((room) => {
       if (!room) return notFound(res);
-      res.render("rooms/form", { room });
+   res.render("form", { room, types: Validator.ROOM_TYPES, statuses: Validator.ROOM_STATUSES });
     })
     .catch((err) => next(err));
 };
@@ -50,7 +43,7 @@ export const update = (req, res, next) => {
   Room.update(req.body, { where: { id: req.params.id } })
     .then(([count]) => {
       if (count === 0) return notFound(res);
-      res.redirect(`/rooms/${req.params.id}`);
+      res.redirect("/admin");
     })
     .catch((err) => next(err));
 };
