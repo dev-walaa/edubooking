@@ -1,4 +1,5 @@
-import {user} from '../models/index.js';    
+import {user} from '../models/index.js';   
+import Validator from '../utils/Validator.js';
 export const home = (req, res) => {
     res.render('home');
 }   
@@ -10,13 +11,22 @@ export const loginForm = (req, res) => {
 }   
 export const register = (req, res, next) => {
     const {name, password} = req.body;
+    const error = Validator.validateRegister(req.body);
+    if (error) {
+        return res.render('registerPage', { error });
+    }
     user.create({name, password})
     .then(() => res.redirect('/login'))
     .catch(() => res.render('registerPage', {error: 
         'Username already taken'}));
+        
 }
 export const login = (req, res, next) => {
     const {name, password} = req.body;  
+    const error = Validator.validateLogin(req.body);
+    if (error) {
+        return res.render('loginPage', { error, savedName: name });
+    }
     user.findOne({where: {name}})
     .then((foundUser) => {
         if (!foundUser || foundUser.password !== password) {
