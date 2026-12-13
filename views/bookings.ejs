@@ -15,7 +15,7 @@
         <p class="page-sub"><%= bookings.length %> booking<%= bookings.length === 1 ? '' : 's' %></p>
       </div>
       <div class="head-actions">
-        <a class="back-link" href="<%= isAdmin ? '/admin' : '/instructorpage' %>">&larr; <%= isAdmin ? 'Home' : 'My Page' %></a>
+        <a class="back-link" href="<%= isAdmin ? '/admin' : '/instructor' %>">&larr; <%= isAdmin ? 'Home' : 'My Page' %></a>
         <% if (!isAdmin) { %>
           <a class="btn" href="/rooms">Book a Room</a>
         <% } %>
@@ -24,7 +24,7 @@
 
     <% if (bookings.length === 0) { %>
       <div class="card empty-card">
-        <p>You don't have any bookings yet.</p>
+        <p><%= isAdmin ? 'There are no bookings yet.' : "You don't have any bookings yet." %></p>
       </div>
     <% } else { %>
       <div class="card table-card">
@@ -48,9 +48,11 @@
                 <td><%= b.startTime %> - <%= b.endTime %></td>
                 <% if (isAdmin) { %><td><%= b.User ? b.User.name : '-' %></td><% } %>
                 <td>
-                  <form action="/bookings/<%= b.id %>/delete" method="POST">
-                    <button class="btn-cancel" type="submit">Cancel</button>
-                  </form>
+                  <% if (b.bookingDate >= today) { %>
+                    <form action="/bookings/<%= b.id %>/delete" method="POST">
+                      <button class="btn-cancel" type="submit">Cancel</button>
+                    </form>
+                  <% } %>
                 </td>
               </tr>
             <% }) %>
