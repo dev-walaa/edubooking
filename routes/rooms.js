@@ -11,4 +11,4 @@ router.get("/:id/edit", checkAdmin, room.editForm);
 router.post("/:id/update", checkAdmin, room.update);
 router.post("/:id/delete", checkAdmin, room.destroy);
 
-export default router;
+export default router; 
