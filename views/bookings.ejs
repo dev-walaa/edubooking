@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EduBooking - <%= isAdmin ? 'All Bookings' : 'My Bookings' %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main class="rooms-page">
+    <div class="page-head">
+      <div>
+        <h1><%= isAdmin ? 'All Bookings' : 'My Bookings' %></h1>
+        <p class="page-sub"><%= bookings.length %> booking<%= bookings.length === 1 ? '' : 's' %></p>
+      </div>
+      <div class="head-actions">
+        <a class="back-link" href="<%= isAdmin ? '/admin' : '/instructor' %>">&larr; <%= isAdmin ? 'Home' : 'My Page' %></a>
+        <% if (!isAdmin) { %>
+          <a class="btn" href="/rooms">Book a Room</a>
+        <% } %>
+      </div>
+    </div>
+
+    <% if (bookings.length === 0) { %>
+      <div class="card empty-card">
+        <p><%= isAdmin ? 'There are no bookings yet.' : "You don't have any bookings yet." %></p>
+      </div>
+    <% } else { %>
+      <div class="card table-card">
+        <table class="bookings-table">
+          <thead>
+            <tr>
+              <th>Room</th>
+              <th>Location</th>
+              <th>Date</th>
+              <th>Time</th>
+              <% if (isAdmin) { %><th>Booked by</th><% } %>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% bookings.forEach(b => { %>
+              <tr class="<%= b.bookingDate < today ? 'past' : '' %>">
+                <td><strong><%= b.Room ? b.Room.Roomname : 'Deleted room' %></strong></td>
+                <td><%= b.Room ? b.Room.location : '-' %></td>
+                <td><%= b.bookingDate %></td>
+                <td><%= b.startTime %> - <%= b.endTime %></td>
+                <% if (isAdmin) { %><td><%= b.User ? b.User.name : '-' %></td><% } %>
+                <td>
+                  <% if (b.bookingDate >= today) { %>
+                    <form action="/bookings/<%= b.id %>/delete" method="POST">
+                      <button class="btn-cancel" type="submit">Cancel</button>
+                    </form>
+                  <% } %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

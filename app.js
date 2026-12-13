@@ -3,12 +3,14 @@ import logger from './middleware/logger.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 import roomRoutes from "./routes/rooms.js";
 import apiRoutes from "./routes/api.js";
-//import bookingRoutes from "./routes/booking.js";
+import bookingRoutes from "./routes/booking.js";
 import cookieParser from 'cookie-parser';
 import session from 'express-session';
 import adminRoutes from "./routes/admin.js";
 import {connection} from "./models/index.js";
 import { checkLogin, checkAdmin } from './middleware/auth.js';
+import authRoutes from './routes/auth.js';
+import today from './utils/today.js';
 const app = express();
 app.set('view engine', 'ejs');
 app.use(express.urlencoded());
@@ -29,6 +31,13 @@ app.use(logger);
 const setLocals = (req, res, next) => {
    res.locals.username = req.session.username;
    res.locals.role = req.session.role;
+   if (req.session.loggedin) {
+    res.locals.user= { id: req.session.userId,
+     name: req.session.username, role: req.session.role }
+    }
+    else { res.locals.user = null }
+    res.locals.today = today();
+    res.locals.isAdmin = req.session.role === 'admin';
   next(); }
   app.use(setLocals);
 
@@ -38,12 +47,10 @@ const setLocals = (req, res, next) => {
 
 app.use("/rooms", roomRoutes);
 app.use("/api", apiRoutes);
-//app.use("/booking",checkLogin, bookingRoutes); 
+app.use("/bookings",checkLogin, bookingRoutes); 
 app.use('/admin', checkLogin, checkAdmin,adminRoutes);
 
-
-            
-
+app.use('/', authRoutes); 
 
 // Error handling middleware
 app.use(notFound);
