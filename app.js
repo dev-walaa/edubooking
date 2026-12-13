@@ -11,6 +11,7 @@ import {connection} from "./models/index.js";
 import { checkLogin, checkAdmin } from './middleware/auth.js';
 import authRoutes from './routes/auth.js';
 import today from './utils/today.js';
+import instructorRoutes from "./routes/instructor.js";
 const app = express();
 app.set('view engine', 'ejs');
 app.use(express.urlencoded());
@@ -49,7 +50,7 @@ app.use("/rooms", roomRoutes);
 app.use("/api", apiRoutes);
 app.use("/bookings",checkLogin, bookingRoutes); 
 app.use('/admin', checkLogin, checkAdmin,adminRoutes);
-
+app.use("/instructor", checkLogin, instructorRoutes);
 app.use('/', authRoutes); 
 
 // Error handling middleware
