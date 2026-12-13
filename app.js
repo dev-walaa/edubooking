@@ -10,6 +10,7 @@ import adminRoutes from "./routes/admin.js";
 import {connection} from "./models/index.js";
 import { checkLogin, checkAdmin } from './middleware/auth.js';
 import authRoutes from './routes/auth.js';
+import today from './utils/today.js';
 const app = express();
 app.set('view engine', 'ejs');
 app.use(express.urlencoded());
@@ -35,6 +36,8 @@ const setLocals = (req, res, next) => {
      name: req.session.username, role: req.session.role }
     }
     else { res.locals.user = null }
+    res.locals.today = today();
+    res.locals.isAdmin = req.session.role === 'admin';
   next(); }
   app.use(setLocals);
 

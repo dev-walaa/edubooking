@@ -20,7 +20,7 @@ export const login = (req, res, next) => {
     user.findOne({where: {name}})
     .then((foundUser) => {
         if (!foundUser || foundUser.password !== password) {
-            return res.render('loginPage', {error: 'Invalid username or password'});
+            return res.render('loginPage', {error: 'Invalid username or password',savedName:name});
         }
         else {
         req.session.loggedin = true;
