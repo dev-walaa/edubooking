@@ -15,4 +15,4 @@ export const dashboard = (req, res, next) => {
       res.render("adminpage", { rooms, upcoming, activeCount: upcoming.length });
     })
     .catch((err) => next(err));
-};
+}; 
