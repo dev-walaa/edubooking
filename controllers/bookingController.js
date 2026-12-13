@@ -1,26 +1,32 @@
 import { Op } from "sequelize";
-import { Booking, Room } from "../models/index.js";
+import { Booking, Room, user } from "../models/index.js";
+import today from "../utils/today.js";
+import { findSlot } from "../utils/slot.js";
+import Validator from "../utils/Validator.js";
 
 // GET /bookings: student sees own bookings, admin sees all
 export const index = (req, res, next) => {
-  const where = req.session.role === "admin" ? {} : { userId: req.session.userId };
-
-  Booking.findAll({ where, include: Room })
+  const isAdmin = req.session.role === "admin";
+  const where = isAdmin ? {} : { userId: req.session.userId };
+  Booking.findAll({
+    where,
+    include: [Room, user],
+    order: [["bookingDate", "DESC"], ["startTime", "ASC"]],
+  })
     .then((bookings) => {
-      res.render("bookings/index", { bookings });
+      res.render("bookings", { bookings, isAdmin, today: today() });
     })
     .catch((err) => next(err));
 };
 
 // POST /bookings: create a booking after checking overlap
 export const create = (req, res, next) => {
-  const { roomId, bookingDate, startTime, endTime } = req.body;
-
-  if (startTime >= endTime) {
-    return res.status(400).render("error", {
-      message: "End time must be after start time.",
-    });
+  const { roomId, bookingDate, slot } = req.body;
+  const error = Validator.validateBooking({ roomId, bookingDate, slot });
+  if (error) {
+    return res.status(400).render("error", { message: error });
   }
+  const { start: startTime, end: endTime } = findSlot(slot);
 
   Room.findOne({ where: { id: roomId } })
     .then((room) => {
