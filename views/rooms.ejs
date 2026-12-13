@@ -15,7 +15,8 @@
         <h1>Book a Room</h1>
         <p class="page-sub">Choose a classroom or lab, pick a date and time, then book it.</p>
       </div>
-<a class="back-link" href="<%= isAdmin ? '/admin' : '/instructor' %>">&larr; <%= isAdmin ? 'Home' : 'My Page' %></a>    </div>
+<a class="back-link" href="<%= isAdmin ? '/admin' : '/instructor' %>">&larr; <%= isAdmin ? 'Home' : 'My Page' %></a> 
+   </div>
 
     <% if (locals.error) { %>
       <div class="error" role="alert"><%= error %></div>
