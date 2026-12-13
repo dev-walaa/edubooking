@@ -218,16 +218,16 @@ footer {
   color: #666;
 }
 
+/* ===== Instructor page ===== */
 .instructor-page {
   flex: 1;
   width: 100%;
-  max-width: 1100px;
+  max-width: 1000px;
   margin: 0 auto;
   padding: 50px 20px;
-  display: grid;
-  grid-template-columns: 340px 1fr;
+  display: flex;
+  flex-direction: column;
   gap: 30px;
-  align-items: start;
 }
 
 .card {
@@ -236,13 +236,6 @@ footer {
   padding: 28px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
   border-top: 6px solid #3E8C86;
-}
-
-.instructor-side,
-.instructor-main {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
 }
 
 .instructor-head {
@@ -275,25 +268,6 @@ footer {
   word-break: break-all;
 }
 
-.notifications {
-  min-height: 380px;
-}
-
-.notifications h3 {
-  color: #1F4E79;
-  margin-bottom: 16px;
-}
-
-.notifications ul {
-  list-style: none;
-}
-
-.notifications li {
-  padding: 12px 0;
-  border-bottom: 1px solid #eee;
-  color: #5B6570;
-}
-
 .stats {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -318,24 +292,57 @@ footer {
   color: #666;
 }
 
-.actions {
+.welcome {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 24px;
+}
+
+.welcome-actions {
+  display: flex;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
-.actions .btn {
+.welcome-actions .btn {
   background: #3E8C86;
-  min-width: 200px;
-  text-align: center;
+  font-size: 16px;
+  padding: 12px 26px;
+  border: 2px solid #3E8C86;
 }
 
-.actions .btn:hover {
+.welcome-actions .btn:hover {
   background: #1F4E79;
+  border-color: #1F4E79;
 }
 
+.welcome-actions .btn-outline {
+  background: white;
+  color: #2F756F;
+}
 
+.welcome-actions .btn-outline:hover {
+  background: #F4F7F9;
+  color: #2F756F;
+  border-color: #3E8C86;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.stats-row .stat {
+  background: white;
+}
+
+.stat-upcoming strong { color: #2F756F; }
+.stat-past strong { color: #999; }
+
+/* ===== Rooms / bookings ===== */
 .rooms-page {
   flex: 1;
   width: 100%;
@@ -671,24 +678,4 @@ footer {
   border-radius: 10px;
   font-size: 16px;
   background: white;
-}
-
-
-
-/* ===== Notifications ===== */
-.notifications li.note {
-  padding: 12px 0 12px 14px;
-  border-left: 4px solid #ccc;
-  margin-bottom: 8px;
-  line-height: 1.5;
-}
-
-.note-confirmed { border-left-color: #3E8C86 !important; }
-.note-today     { border-left-color: #E0A100 !important; color: #333 !important; font-weight: bold; }
-.note-cancelled { border-left-color: #B42318 !important; }
-.note-past      { border-left-color: #ccc !important; color: #999 !important; }
-
-.note-empty {
-  color: #999 !important;
-  border-bottom: none !important;
 }

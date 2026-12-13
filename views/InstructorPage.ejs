@@ -6,52 +6,41 @@
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    <%- include('partials/header') %>
-
+     <%- include('partials/header') %>
     <main class="instructor-page">
 
-        <aside class="instructor-side">
-            <section class="card instructor-head">
+        <section class="card welcome">
+            <div class="instructor-head">
                 <div class="avatar"><%= user.name.charAt(0).toUpperCase() %></div>
                 <div>
-                    <h2><%= user.name %></h2>
+                    <h2>Welcome back, <%= user.name %></h2>
                     <p><%= user.role %></p>
                 </div>
-            </section>
-
-            <section class="card notifications">
-                <h3>Notifications</h3>
-                <ul>
-                    <% if (notifications.length === 0) { %>
-                        <li class="note-empty">No notifications yet.</li>
-                    <% } %>
-                    <% notifications.forEach(note => { %>
-                        <li class="note note-<%= note.type %>"><%= note.text %></li>
-                    <% }) %>
-                </ul>
-            </section>
-        </aside>
-
-        <section class="instructor-main">
-            <div class="card stats">
-                <div class="stat">
-                    <strong><%= stats.total %></strong>
-                    <span>Total Bookings</span>
-                </div>
-                <div class="stat">
-                    <strong><%= stats.cancelled %></strong>
-                    <span>Cancelled</span>
-                </div>
             </div>
+            <div class="welcome-actions">
+                <a class="btn" href="/rooms">Book a Room</a>
+                <a class="btn btn-outline" href="/bookings">My Bookings</a>
+            </div>
+        </section>
 
-            <div class="card actions">
-                <a class="btn" href="/rooms">Book a ClassRoom</a>
-                <a class="btn" href="/bookings">My Bookings</a>
+        <section class="stats-row">
+            <div class="card stat">
+                <strong><%= stats.total %></strong>
+                <span>Total Bookings</span>
+            </div>
+            <div class="card stat stat-upcoming">
+                <strong><%= stats.upcoming %></strong>
+                <span>Upcoming</span>
+            </div>
+            <div class="card stat stat-past">
+                <strong><%= stats.past %></strong>
+                <span>Past</span>
             </div>
         </section>
 
     </main>
 
-    <%- include('partials/footer') %>
+
+
 </body>
 </html>
