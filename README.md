@@ -1,7 +1,30 @@
-# edubooking
+# edubooking : 
 College room and lab booking system
 
-Walaa Musallam Aljohani 4550791
-Mera Muhmmad sanusi 4555680
-Raghad Abdullah aljohani 4453435
-Ohood Mualla Aljohni 4554751
+IS345 Web Application Development 2
+
+## Team
+
+| Name | ID | Role |
+
+ Mera Muhammad Sanusi    | 4555680 | Database, models, seed data 
+ Ohood Mualla Aljohni    | 4554751 | Routes, controllers, CRUD, API 
+ Walaa Musallam Aljohani | 4550791 | Authentication, sessions, cookies, middleware 
+ Raghad Abdullah Aljohani| 4453435 | Views, forms, Validator class 
+
+## How to run
+1- New Terminal:
+cmd
+npm install
+node seed.js
+npm start
+
+2- Then open http://localhost:3000
+
+
+## Test accounts
+
+
+
+## Requirements checklist
+
