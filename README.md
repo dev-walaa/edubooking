@@ -4,8 +4,7 @@ College room and lab booking system
 IS345 Web Application Development 2
 
 ## Team
-
-| Name | ID | Role |
+ Name | ID | Role 
 
  Mera Muhammad Sanusi    | 4555680 | Database, models, seed data 
  Ohood Mualla Aljohni    | 4554751 | Routes, controllers, CRUD, API 
@@ -21,10 +20,14 @@ npm start
 
 2- Then open http://localhost:3000
 
-
 ## Test accounts
-
-
+User account:
+username: "Mera muhmmaad"
+password: "123"
+ 
+Admin account:
+username: "Nour omar"
+password: "456"
 
 ## Requirements checklist
 

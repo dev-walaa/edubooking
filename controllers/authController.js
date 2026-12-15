@@ -10,8 +10,9 @@ export const loginForm = (req, res) => {
     res.render('loginPage', { savedName: req.cookies.savedName })
 }   
 export const register = (req, res, next) => {
-    const {name, password} = req.body;
-    const error = Validator.validateRegister(req.body);
+    const v = new Validator(req.body);
+    const {name, password} = v.data;
+    const error = Validator.validateRegister(v.data);
     if (error) {
         return res.render('registerPage', { error });
     }
@@ -22,8 +23,9 @@ export const register = (req, res, next) => {
         
 }
 export const login = (req, res, next) => {
-    const {name, password} = req.body;  
-    const error = Validator.validateLogin(req.body);
+    const v = new Validator(req.body);
+    const {name, password} = v.data;
+    const error = Validator.validateLogin(v.data);
     if (error) {
         return res.render('loginPage', { error, savedName: name });
     }
@@ -43,7 +45,7 @@ export const login = (req, res, next) => {
 
         if (foundUser.role === 'admin') {
             res.redirect('/admin');
-        } else res.redirect('/rooms');
+        } else res.redirect('/instructor');
        } })
     .catch((err) => next(err));
 } 
