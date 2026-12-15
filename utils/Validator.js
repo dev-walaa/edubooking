@@ -4,7 +4,7 @@ import { findSlot } from "./slot.js";
 class Validator {
     static ROOM_TYPES = ["Classroom", "Computer Lab"];
     static ROOM_STATUSES = ["available", "unavailable"];
-    static ROOM_STATUSES = ["available", "unavailable"];
+
 
     constructor(data) {
         this._data = data;
@@ -15,7 +15,16 @@ class Validator {
     }
 
     set data(value) {
-        this._data = value || {};
+       const clean ={};
+        for (const key in value || {}) {
+            const v = value[key];
+            if (typeof v === "string" && !key.toLowerCase().includes("password")) {
+                clean[key] = v.trim();
+            } else {
+                clean[key] = v;
+            }
+        }
+        this._data = clean;
     }
 
     static isEmpty(value) {
