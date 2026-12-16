@@ -1,6 +1,6 @@
 # edubooking
 
-College room and lab booking system
+College room and lab booking system(6)
 
 IS345 Web Application Development 2
 
@@ -41,7 +41,7 @@ Admin account:
 | Requirement | File | Line |
 |---|---|---|
 
-| Every file uses import/export | all files | |
+| Every file uses import/export | all files | all files |
 
 | Class with constructor | utils/Validator.js | |
 
@@ -61,7 +61,7 @@ Admin account:
 
 | Routes split into files with express.Router() | routes/, app.js | |
 
-| MVC folders | models/ views/ controllers/ routes/ | all folders |
+| MVC folders | models/ views/ controllers/ routes/ | all files in the folder |
 
 | Route calls controller, controller uses model | routes/rooms.js, controllers/roomController.js | 7-12 , 9-13 |
 
@@ -111,7 +111,7 @@ Admin account:
 
 | Errors handled with .catch | models/seed.js  | 51-53 |
 
-| Seed data (18 records) | seed.js |user:1-6 , rooms;8-18 , booking:39-44 |
+| Seed data (18 records) | seed.js |user:1-6 , rooms:8-18 , booking:39-44 |
 
 | Register | controllers/authController.js | |
 
