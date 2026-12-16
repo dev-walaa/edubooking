@@ -15,7 +15,7 @@
         <p class="page-sub"><%= bookings.length %> booking<%= bookings.length === 1 ? '' : 's' %></p>
       </div>
       <div class="head-actions">
-        <a class="back-link" href="<%= isAdmin ? '/admin' : '/instructor' %>">&larr; <%= isAdmin ? 'Home' : 'My Page' %></a>
+        <a class="back-link" href="<%= isAdmin ? '/admin' : '/instructor' %>"><%= isAdmin ? 'Home' : 'My Page' %></a>
         <% if (!isAdmin) { %>
           <a class="btn" href="/rooms">Book a Room</a>
         <% } %>

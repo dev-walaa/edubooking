@@ -12,7 +12,7 @@
     <div class="auth-card">
       <% const editing = room && room.id; %>
       <h1><%= editing ? 'Edit Room' : 'Add Room' %></h1>
-      <p class="subtitle"><a href="/admin">&larr; Back to home</a></p>
+      <p class="subtitle"><a href="/admin">Back to home</a></p>
 
       <% if (locals.error) { %>
         <div class="error" role="alert"><%= error %></div>

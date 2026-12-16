@@ -5,7 +5,7 @@
 
   <nav>
     <% if (locals.backHome) { %>
-      <a class="back-link" href="/">Back to Home &rarr;</a>
+      <a class="back-link" href="/">Back to Home</a>
     <% } else if (locals.user) { %>
       <form action="/logout" method="POST">
         <button class="btn" type="submit">Logout</button>
