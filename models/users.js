@@ -17,6 +17,6 @@ const User= connection.define("User",{
     },
     role:{
         type: DataTypes.STRING,
-        defaultValue: "student"
+        defaultValue: "Instructor"
     }});
     export default User;    
