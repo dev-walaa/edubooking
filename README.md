@@ -1,7 +1,87 @@
 # edubooking
+
 College room and lab booking system
 
-Walaa Musallam Aljohani 4550791
-Mera Muhmmad sanusi 4555680
-Raghad Abdullah aljohani 4453435
-Ohood Mualla Aljohni 4554751
+IS345 Web Application Development 2
+
+## Team
+
+| Name | ID | Role |
+|---|---|---|
+| Mera Muhammad Sanusi | 4555680 | Database, models, seed data |
+| Ohood Mualla Aljohni | 4554751 | Routes, controllers, CRUD, API |
+| Walaa Musallam Aljohani | 4550791 | Authentication, sessions, cookies, middleware |
+| Raghad Abdullah Aljohani | 4453435 | Views, forms, Validator class |
+
+## How to run
+
+1- New Terminal:
+
+```
+cmd
+npm install
+node seed.js
+npm start
+```
+
+2- Then open http://localhost:3000
+
+## Test accounts
+
+User account:
+- username: "Mera muhmmaad"
+- password: "123"
+
+Admin account:
+- username: "Nour omar"
+- password: "456"
+
+## Requirements checklist
+
+| Requirement | File | Line |
+|---|---|---|
+| Every file uses import/export | all files | |
+| Class with constructor | utils/Validator.js | |
+| Getter / setter | utils/Validator.js | |
+| Validator object used (new Validator, v.data) | controllers/authController.js |14-15,26-28|
+| Arrow functions | middleware/auth.js |1,7|
+| "type": "module" | package.json |15 |
+| Two scripts:start and dev | package.json |7,8|
+| At least 12 routes (total = 20, 12 GET 8 POST) | routes/ | |
+| At least 2 routes with parameters (total = 6) | routes/rooms.js | |
+| Routes split into files with express.Router() | routes/, app.js | |
+| MVC folders | models/ views/ controllers/ routes/ | |
+| Route calls controller, controller uses model | routes/rooms.js, controllers/roomController.js | |
+| req.params | controllers/roomController.js | |
+| req.body | controllers/authController.js | |
+| req.query | controllers/roomController.js | |
+| res.render | controllers/authController.js | |
+| res.redirect | controllers/authController.js | |
+| res.status | middleware/auth.js | |
+| res.json (API route) | controllers/apiController.js | |
+| res.set (header) | controllers/apiController.js | |
+| At least 6 views (total = 9) | views/ | |
+| <%= %> output | views/adminpage.ejs | |
+| Loop in EJS | views/rooms.ejs | |
+| Condition in EJS (Logout only for logged in users) | views/partials/header.ejs | |
+| Header and footer partials | views/partials/ | |
+| Built-in middleware | app.js | |
+| Logger (method, path, time) | middleware/logger.js | |
+| checkLogin and checkAdmin | middleware/auth.js | |
+| cookie-parser and express-session | app.js | |
+| Error handler and 404 page | middleware/errorHandler.js | |
+| 3 models with connection.define | models/ | |
+| belongsTo with foreignKey | models/index.js | |
+| create, findAll, findOne, update, destroy | controllers/roomController.js | |
+| Errors handled with .catch | controllers/roomController.js | |
+| Seed data (18 records) | seed.js | |
+| Register | controllers/authController.js | |
+| Login stores loggedin, username, role in session | controllers/authController.js | |
+| Logout with req.session.destroy() | controllers/authController.js | |
+| Session settings (secret, resave, saveUninitialized, maxAge, httpOnly) | app.js | |
+| res.cookie with maxAge | controllers/authController.js | |
+| req.cookies | controllers/authController.js | |
+| res.clearCookie | controllers/authController.js | |
+| Cookie shows saved username on login page | views/loginPage.ejs | |
+| Prevent overlapping bookings | controllers/bookingController.js | |
+| Admin dashboard | controllers/adminController.js | |
