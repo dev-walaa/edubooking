@@ -7,7 +7,7 @@ class Validator {
 
 
     constructor(data) {
-        this._data = data;
+        this.data = data;
     }
 
     get data() {
