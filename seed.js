@@ -19,7 +19,7 @@ const roomsData = [
 ]; 
 let users;
 let rooms;
-
+//so we can store the result of the promise.all in the users,rooms variables
 connection.authenticate()
 .then (() => {
     console.log("Database connected successfully.");
