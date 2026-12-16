@@ -5,14 +5,14 @@ const notFound = (res) =>
   res.status(404).render("error", { message: "Room not found" });
 
 export const index = (req, res, next) => {
-  const { search, type } = req.query;
+  const { type } = req.query;
   const where = {};
-  if (search) where.Roomname = search;
+
   if (type) where.Roomtype = type;
 
   Room.findAll({ where })
     .then((rooms) => {
-      res.render("rooms", { rooms, search, type });
+      res.render("rooms", { rooms, type });
     })
     .catch((err) => next(err));
 };
