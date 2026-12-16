@@ -103,7 +103,7 @@ Admin account:
 
 | 3 models with connection.define | models/ |3 files:users,rooms,booking  |
 
-| belongsTo with foreignKey | models/index.js |6,9 |
+| belongsTo with foreignKey | models/index.js |belongsTo:6,9 foreignkey:5-8 |
 
 | create, findAll, findOne, update, destroy | controllers/roomController.js | 26 , 9 , 33 , 48 , 63 |
 
@@ -133,4 +133,3 @@ Admin account:
 
 | Admin dashboard | controllers/adminController.js | 4-18 |
 
-| hasMany | models/index.js | 5,8 |
