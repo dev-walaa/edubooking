@@ -105,6 +105,8 @@ Admin account:
 
 | belongsTo with foreignKey | models/index.js |belongsTo:6,9 foreignkey:5-8 |
 
+| hasMany | models/index.js |5-8|
+
 | create, findAll, findOne, update, destroy | controllers/roomController.js | 26 , 9 , 33 , 48 , 63 |
 
 | Errors handled with .catch | controllers/roomController.js  | 13 , 30 , 38 , 53 , 68 |
