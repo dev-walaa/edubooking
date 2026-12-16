@@ -72,6 +72,7 @@ Admin account:
 | Error handler and 404 page | middleware/errorHandler.js |1-7 |
 | 3 models with connection.define | models/ |3 files:users,rooms,booking  |
 | belongsTo with foreignKey | models/index.js |belongsTo:6,9 foreignkey:5-8 |
+| hasMany | models/index.js |5-8|
 | create, findAll, findOne, update, destroy | controllers/roomController.js | 26 , 9 , 33 , 48 , 63 |
 | Errors handled with .catch | controllers/roomController.js  | 13 , 30 , 38 , 53 , 68 |
 | Errors handled with .catch | models/seed.js  | 51-53 |
