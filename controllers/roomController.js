@@ -17,7 +17,6 @@ export const index = (req, res, next) => {
     .catch((err) => next(err));
 };
 
-
 export const newForm = (req, res) => {
   res.render("form", { room: null, types: Validator.ROOM_TYPES, statuses: Validator.ROOM_STATUSES });
 };
