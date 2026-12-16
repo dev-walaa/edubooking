@@ -48,18 +48,18 @@ Admin account:
 | "type": "module" | package.json |15 |
 | Two scripts:start and dev | package.json |7,8|
 | At least 12 routes (total = 20, 12 GET 8 POST) | routes/ | |
-| At least 2 routes with parameters (total = 6) | routes/rooms.js | |
+| At least 2 routes with parameters (total = 6) | routes/rooms.js | 10-12 , 8 , 7-8 |
 | Routes split into files with express.Router() | routes/, app.js | |
 | MVC folders | models/ views/ controllers/ routes/ | |
-| Route calls controller, controller uses model | routes/rooms.js, controllers/roomController.js | |
-| req.params | controllers/roomController.js | |
+| Route calls controller, controller uses model | routes/rooms.js, controllers/roomController.js | 7-12 , 9-13 |
+| req.params | controllers/roomController.js | 33 , 48 , 56 , 63 |
 | req.body | controllers/authController.js | |
-| req.query | controllers/roomController.js | |
+| req.query | controllers/roomController.js | 6 |
 | res.render | controllers/authController.js | |
 | res.redirect | controllers/authController.js | |
 | res.status | middleware/auth.js | |
-| res.json (API route) | controllers/apiController.js | |
-| res.set (header) | controllers/apiController.js | |
+| res.json (API route) | controllers/apiController.js | 10 , 19 , 34 |
+| res.set (header) | controllers/apiController.js | 9 |
 | At least 6 views (total = 9) | views/ | |
 | <%= %> output | views/adminpage.ejs | |
 | Loop in EJS | views/rooms.ejs | |
@@ -72,8 +72,8 @@ Admin account:
 | Error handler and 404 page | middleware/errorHandler.js | |
 | 3 models with connection.define | models/ | |
 | belongsTo with foreignKey | models/index.js | |
-| create, findAll, findOne, update, destroy | controllers/roomController.js | |
-| Errors handled with .catch | controllers/roomController.js | |
+| create, findAll, findOne, update, destroy | controllers/roomController.js | 26 , 9 , 33 , 48 , 63 |
+| Errors handled with .catch | controllers/roomController.js | 13 , 30 , 38 , 53 , 68 |
 | Seed data (18 records) | seed.js | |
 | Register | controllers/authController.js | |
 | Login stores loggedin, username, role in session | controllers/authController.js | |
@@ -83,5 +83,5 @@ Admin account:
 | req.cookies | controllers/authController.js | |
 | res.clearCookie | controllers/authController.js | |
 | Cookie shows saved username on login page | views/loginPage.ejs | |
-| Prevent overlapping bookings | controllers/bookingController.js | |
-| Admin dashboard | controllers/adminController.js | |
+| Prevent overlapping bookings | controllers/bookingController.js | 35-47 |
+| Admin dashboard | controllers/adminController.js | 4-18 |
