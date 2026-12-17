@@ -47,9 +47,9 @@ Admin account:
 | Arrow functions | middleware/auth.js |1,7|
 | "type": "module" | package.json |15 |
 | Two scripts:start and dev | package.json |7,8|
-| At least 12 routes (total = 20, 12 GET 8 POST) | routes/ | |
+| At least 12 routes (total = 20, 12 GET 8 POST) | routes/ |auth.js: 6, rooms.js: 6, booking.js: 3, api.js: 3, admin.js: 1, instructor.js: 1 |
 | At least 2 routes with parameters (total = 6) | routes/ | rooms.js: 10-12, booking.js: 8, api.js: 7-8 |
-| Routes split into files with express.Router() | routes/, app.js | |
+| Routes split into files with express.Router() | routes/, app.js |rooms.js: 1, 5 , app.js: 49-54 |
 | MVC folders | models/ views/ controllers/ routes/ | all files in the folder |
 | Route calls controller, controller uses model | routes/rooms.js, controllers/roomController.js | 7-12 , 9-13 |
 | Used req.params | controllers/roomController.js | 40,52,56,65,72 |
