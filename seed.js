@@ -2,7 +2,7 @@ import { user,Room,Booking,connection }  from "./models/index.js";
 const usersData = [
     { name: 'Mera muhmmaad', password: '123', role: 'student' },
     { name: 'Nour omar', password: '456', role: 'admin' },
-    { name: 'Rama muhmmad', password: '789', role: 'student' }
+    { name: 'Rama muhmmad', password: '789', role: 'instructor' }
 ];
 
 const roomsData = [
