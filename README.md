@@ -52,14 +52,14 @@ Admin account:
 | Routes split into files with express.Router() | routes/, app.js | |
 | MVC folders | models/ views/ controllers/ routes/ | all files in the folder |
 | Route calls controller, controller uses model | routes/rooms.js, controllers/roomController.js | 7-12 , 9-13 |
-| Used req.params | controllers/roomController.js | 33 , 48 , 56 , 63 |
+| Used req.params | controllers/roomController.js | 40,52,56,65,72 |
 | Used req.body | controllers/authController.js |13 , 26 |
-| Used req.query | controllers/roomController.js | 6 |
+| Used req.query | controllers/roomController.js | 8 |
 | Used res.render | controllers/authController.js |4,7,10,17,21,30,35 |
 | Used res.redirect | controllers/authController.js |20,47,48,54 |
 | res.status | middleware/auth.js & errorHandler|11 , 2,6 |
-| res.json (API route) | controllers/apiController.js | 10 , 19 , 34 |
-| res.set (header) | controllers/apiController.js | 9 |
+| res.json (API route) | controllers/apiController.js | 11,19,20,27,36 |
+| res.set (header) | controllers/apiController.js | 10 |
 | At least 6 views (total = 9) | views/ | 9 files |
 | <%= %> output | views/adminpage.ejs |36 |
 | Loop in EJS | views/rooms.ejs |36-72 |
@@ -73,7 +73,7 @@ Admin account:
 | 3 models with connection.define | models/ |3 files:users,rooms,booking  |
 | belongsTo with foreignKey | models/index.js |belongsTo:6,9 foreignkey:5-8 |
 | hasMany | models/index.js |5-8|
-| create, findAll, findOne, update, destroy | controllers/roomController.js | 26 , 9 , 33 , 48 , 63 |
+| create, findAll, findOne, update, destroy | controllers/roomController.js | 32 , 13 , 40 , 56 , 72 |
 | Errors handled with .catch | controllers/roomController.js  | 17 , 36 , 45 , 61 , 77 |
 | Errors handled with .catch | seed.js  | 51-53 |
 | Seed data (18 records) | seed.js |user:1-6 , rooms:8-18 , booking:39-44 |
@@ -85,6 +85,6 @@ Admin account:
 | req.cookies | controllers/authController.js |10 |
 | res.clearCookie | controllers/authController.js |44 |
 | Cookie shows saved username on login page | views/loginPage.ejs |26,36 |
-| Prevent overlapping bookings | controllers/bookingController.js | 35-47 |
+| Prevent overlapping bookings | controllers/bookingController.js | 39-51 |
 | Admin dashboard | controllers/adminController.js | 4-18 |
 
