@@ -4,7 +4,7 @@ import today from "../utils/today.js";
 import { findSlot } from "../utils/slot.js";
 import Validator from "../utils/Validator.js";
 
-// GET /bookings: student sees own bookings, admin sees all
+// GET /bookings: instructor sees own bookings, admin sees all
 export const index = (req, res, next) => {
   const isAdmin = req.session.role === "admin";
   const where = isAdmin ? {} : { userId: req.session.userId };

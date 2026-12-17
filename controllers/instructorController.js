@@ -1,7 +1,7 @@
 import { Booking } from "../models/index.js";
 import today from "../utils/today.js";
 
-// GET /instructor: student page with booking stats
+// GET /instructor:  page with booking stats
 export const dashboard = (req, res, next) => {
   Booking.findAll({ where: { userId: req.session.userId } })
     .then((bookings) => {
